@@ -324,6 +324,15 @@ header h1{letter-spacing:.02em}
 header::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 42%,rgba(255,235,240,.4),transparent 55%)}
 @media (prefers-reduced-motion:reduce){header>div.choco,.choco i{animation:none}.drips{display:none}}
 body:not(.staff) :is(#hlogin,#login,#dock [data-go="acc"]){display:none!important}
+#forders{border:1px solid color-mix(in srgb,var(--aqua) 18%,transparent);border-radius:14px;padding:16px}
+#forders:not(.open){display:none!important}
+body.admin #setbtn{display:block!important}
+.ord{border:2px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.ord.s-making{border-color:#3b82f6}.ord.s-done{border-color:#22a35a;opacity:.75}
+.ohead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.ohead a{color:var(--aqua)}
+.orow{display:flex;gap:6px}#form4 .orow .btn{margin:0;padding:8px 4px;font-size:.85rem;flex:1}
+@media (min-width:860px){body.showset #forders{grid-column:2;grid-row:2}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -389,13 +398,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 <button class="btn adm" id="setbtn">الإعدادات</button>
 <div class="box adm" id="form4">
 <div id="toggles"><label><input type="checkbox" id="tCon"> تفعيل المسابقة (تظهر للزبائن)</label><label><input type="checkbox" id="tOff"> تفعيل العروض (تظهر للزبائن)</label></div>
-<nav id="stabs"><button type="button" data-p="fset" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>معلومات الحساب</b><small>الأرقام والتوصيل والمسابقة</small></span></button><button type="button" data-p="fboss" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>صاحب المحل</b><small>تغيير كلمة السر</small></span></button><button type="button" data-p="fwork" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-6 12-6 12 0M16 5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3 2 3 5"/></svg><span><b>العمال</b><small>الحسابات والصلاحيات</small></span></button><button type="button" data-p="flook" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 21c-2-3 1-5 4-4"/></svg><span><b>إعدادات الموقع</b><small>الألوان والخلفية</small></span></button><button type="button" data-p="fdraw" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v5M8 20h8"/></svg><span><b>المسابقة والسحب</b><small>المشاركون والفائزون</small></span></button></nav>
+<nav id="stabs"><button type="button" data-p="forders" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span><b>الطلبيات</b><small id="ocount">طلبيات الزبائن</small></span></button><button type="button" data-p="fset" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>معلومات الحساب</b><small>الأرقام والتوصيل والمسابقة</small></span></button><button type="button" data-p="fboss" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>صاحب المحل</b><small>تغيير كلمة السر</small></span></button><button type="button" data-p="fwork" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-6 12-6 12 0M16 5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3 2 3 5"/></svg><span><b>العمال</b><small>الحسابات والصلاحيات</small></span></button><button type="button" data-p="flook" aria-expanded="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 21c-2-3 1-5 4-4"/></svg><span><b>إعدادات الموقع</b><small>الألوان والخلفية</small></span></button><button type="button" data-p="fdraw" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v5M8 20h8"/></svg><span><b>المسابقة والسحب</b><small>المشاركون والفائزون</small></span></button></nav>
 <div id="fdraw"><h2>المسابقة والسحب</h2>
 <label>تبدأ المسابقة من<input id="cstart" type="datetime-local"></label><label>تنتهي يوم (يوم السحب)<input id="cdraw" type="datetime-local"></label><button class="btn" id="dsave">حفظ التواريخ</button>
 <label>الصق رسائل المشاركين من واتساب، أو اكتب في كل سطر: الاسم والرقم<textarea id="paste" rows="4"></textarea></label><button class="btn" id="padd2">إضافة المشاركين</button>
 <p id="count"></p><div id="plist"></div>
 <label>عدد الفائزين<input id="nwin" type="number" min="1" value="1"></label><button class="btn" id="draw">خلط وسحب الفائز</button>
 <div id="spin"></div><div id="winners"></div><button class="btn" id="dclear">مسح كل المشاركين</button><p id="dmsg" role="status"></p></div>
+<div id="forders"><h2>طلبيات الزبائن</h2><div id="olist"></div></div>
 <div id="fset"><h2>معلومات الحساب والمحل</h2>
 <label>رقم واتساب الطلبات <input id="swa" type="tel" dir="ltr"></label>
 <label>رقم واتساب للتواصل <input id="schat" type="tel" dir="ltr"></label>
@@ -487,7 +497,7 @@ const r=el('div','','box line');r.append(el('span',q+' × '+p.name),btn('+',()=>
 }
 $('badge').textContent=[...cart.values()].reduce((x,y)=>x+y,0);const o=$('order');const n=[...cart.values()].reduce((x,y)=>x+y,0);$('cartlbl').textContent=n?'السلة ('+n+') · '+total+' دج':'السلة';
 if(text.length){const z=$('zone'),fee=Number(z.selectedOptions[0]?.dataset.fee||0),sum=total+fee;
-L.append(el('div','الطلبية: '+total+' دج'),el('div','التوصيل: '+(z.value?fee+' دج':'اختر المكان')),el('b','المجموع: '+sum+' دج'));o.textContent='أرسل الطلب عبر واتساب ('+sum+' دج)';
+L.append(el('div','الطلبية: '+total+' دج'),el('div','التوصيل: '+(z.value?fee+' دج':'اختر المكان')),el('b','المجموع: '+sum+' دج'));o.textContent='تأكيد الطلبية ('+sum+' دج)';
 const info=['المكان: '+(z.value?z.options[z.selectedIndex].text:''),...(z.value==='pickup'?[]:['العنوان: '+$('addr').value.trim()]),'الهاتف: '+$('tel').value.trim(),...($('note').value.trim()?['ملاحظة: '+$('note').value.trim()]:[])];
 o.href='https://wa.me/'+cfg.wa+'?text='+encodeURIComponent(['السلام عليكم، أريد أن أطلب:',...text,'الطلبية: '+total+' دج','التوصيل: '+fee+' دج','المجموع: '+sum+' دج',...info].join('\n'))}
 else{L.textContent='لم تضف أي منتج بعد';o.textContent='السلة فارغة';o.removeAttribute('href')}
@@ -800,7 +810,7 @@ for(const b of document.querySelectorAll('#dock button[data-go="menu"]'))b.oncli
 (async()=>{
 const me=await ready,say=t=>$('smsg').textContent=t,boss=me&&me.role==='owner';
 const perms=!me?[]:boss?['prod','promo','set','look']:me.perms;
-const enter=()=>{document.body.classList.add('admin',...perms.map(x=>'p-'+x));if(boss)document.body.classList.add('boss');if(boss||perms.includes('set'))document.body.classList.add('showset');$('auth').hidden=true;$('login').textContent='خروج';drawMenu();window.scrollTo({top:0})};
+const enter=()=>{document.body.classList.add('admin',...perms.map(x=>'p-'+x));if(boss)document.body.classList.add('boss');document.body.classList.add('showset');$('auth').hidden=true;$('login').textContent='خروج';drawMenu();window.scrollTo({top:0})};
 $('login').hidden=false;
 $('login').onclick=async()=>{if(me){await sb.auth.signOut();location.reload();return}$('auth').hidden=false;$('auth').scrollIntoView({block:'center'})};
 $('setbtn').onclick=()=>document.body.classList.toggle('showset');
@@ -809,20 +819,30 @@ $('join').addEventListener('click',async e=>{if(e.defaultPrevented)return;e.prev
 const tel=$('ct').value.replace(/\s/g,'').replace('+213','0'),name=$('cf').value.trim()+' '+$('cl').value.trim();
 const {error}=await sb.from('docs').insert({col:'entries',id:'t'+tel,data:{name,tel,code:$('cc').value.trim()}});
 $('cwarn').textContent=!error?'تم تسجيلك، انتظر السحب':error.code==='23505'?'هذا الرقم مسجل من قبل':'تعذّر التسجيل، حاول مجددًا'});
-$('order').addEventListener('click',async e=>{if(e.defaultPrevented||!cart.size)return;
-const {error}=await sb.from('orders').insert({data:{text:decodeURIComponent($('order').href.split('text=')[1]||'')}});
-if(!error)toast('تم تسجيل طلبك')});
+let sending=false;
+$('order').addEventListener('click',async e=>{if(e.defaultPrevented||!cart.size)return;e.preventDefault();if(sending)return;sending=true;
+const text=decodeURIComponent($('order').href.split('text=')[1]||''),tel=$('tel').value.replace(/\s/g,'');
+$('warn').textContent='جارٍ الإرسال...';
+const {error}=await sb.from('orders').insert({data:{text,tel}});sending=false;
+if(error){$('warn').textContent='تعذّر إرسال الطلبية، حاول مجددًا أو اتصل بنا';return}
+cart.clear();drawCart();$('warn').textContent='';$('lines').textContent='وصلتنا طلبيتك، سنتصل بك. شكرًا';toast('تم تأكيد الطلبية')});
 if(!me)return;
 try{if(sessionStorage.getItem('aq-in')){sessionStorage.removeItem('aq-in');enter()}}catch(e){}
 if(!document.body.classList.contains('admin')){$('login').textContent='لوحة التحكم';$('login').onclick=()=>{enter();$('login').onclick=async()=>{await sb.auth.signOut();location.reload()}}}
-const box=el('div','','box adm'),list=el('div');box.append(el('b','الطلبيات'),list);$('form4').before(box);
+const list=$('olist'),ST={new:'جديدة',making:'قيد الإنشاء',done:'تم التكفل بالطلب'};
 let last=0,actx;document.addEventListener('click',()=>{actx=actx||new AudioContext()});
 const beep=()=>{if(!actx)return;const o=actx.createOscillator();o.connect(actx.destination);o.frequency.value=880;o.start();o.stop(actx.currentTime+.4)};
-const orders=async()=>{const {data}=await sb.from('orders').select('*').order('id',{ascending:false}).limit(20);if(!data)return;
-if(last&&data[0]&&data[0].id>last){beep();toast('طلبية جديدة')}last=data[0]?data[0].id:0;list.textContent='';
+const orders=async()=>{const {data,error}=await sb.from('orders').select('*').order('id',{ascending:false}).limit(100);if(error){list.textContent='تعذّر تحميل الطلبيات';return}
+if(last&&data[0]&&data[0].id>last){beep();toast('طلبية جديدة')}last=data[0]?data[0].id:last;
+$('ocount').textContent=data.filter(o=>o.status==='new').length+' جديدة';list.textContent='';
 if(!data.length)list.textContent='لا توجد طلبيات بعد';
-for(const o of data){const r=el('p','','win');r.style.whiteSpace='pre-line';r.textContent=new Date(o.created_at).toLocaleString('ar-DZ')+'\n'+o.data.text;list.append(r)}};
-orders();setInterval(orders,15000);
+[...data].reverse().forEach((o,i)=>{const c=el('div','','ord s-'+o.status),h=el('div','','ohead'),t=el('a',o.data.tel||'');t.href='tel:'+(o.data.tel||'');t.dir='ltr';
+h.append(el('b','الزبون '+(i+1)),t,el('span',ST[o.status]||''));
+const body=el('p',o.data.text),row=el('div','','orow');body.style.whiteSpace='pre-line';
+for(const k of ['making','done'])row.append(btn(ST[k],async()=>{await sb.from('orders').update({status:k}).eq('id',o.id);orders()}));
+const del=btn('حذف',async()=>{if(del.textContent==='حذف'){del.textContent='تأكيد الحذف';return}await sb.from('orders').delete().eq('id',o.id);orders()});row.append(del);
+c.append(h,el('small',new Date(o.created_at).toLocaleString('ar-DZ')),body,row);list.prepend(c)})};
+orders();setInterval(()=>{if(!list.querySelector('.orow button:focus'))orders()},15000);
 $('oname').value=me.user.user_metadata.name||'';$('otel').value=me.user.user_metadata.tel||'';
 $('osave').onclick=async()=>{const {error}=await sb.auth.updateUser({data:{name:$('oname').value.trim(),tel:$('otel').value.trim()}});say(error?'تعذّر الحفظ':'تم الحفظ')};
 $('bsave').onclick=async()=>{if($('bpw').value.length<8){say('8 أحرف على الأقل');return}const {error}=await sb.auth.updateUser({password:$('bpw').value});$('bpw').value='';say(error?'تعذّر التغيير: '+error.message:'تم تغيير كلمة السر')};

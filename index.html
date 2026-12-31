@@ -361,7 +361,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 <h2 id="cart">السلة</h2>
 <div id="lines"></div>
 <div class="box" id="form2">
-<select id="zone"><option value="">اختر مكان التوصيل</option><option value="pickup" data-fee="0">الاستلام من المحل (مجانًا)</option><option value="العطاطبة داخل المدينة" data-fee="50">العطاطبة داخل المدينة (50 دج)</option><option value="حي الطيب الجغلالي" data-fee="50">حي الطيب الجغلالي (50 دج)</option><option value="قرية حلولة الساحلية" data-fee="50">قرية حلولة الساحلية (50 دج)</option><option value="تكتاكة" data-fee="100">تكتاكة (100 دج)</option><option value="بربيسة" data-fee="100">بربيسة (100 دج)</option></select>
+<select id="zone"><option value="">اختر مكان التوصيل</option><option value="pickup" data-fee="0">الاستلام من المحل (مجانًا)</option><option value="الحطاطبة داخل المدينة" data-fee="50">الحطاطبة داخل المدينة (50 دج)</option><option value="حي الطيب الجغلالي" data-fee="50">حي الطيب الجغلالي (50 دج)</option><option value="قرية حلولة الساحلية" data-fee="50">قرية حلولة الساحلية (50 دج)</option><option value="تكتاكة" data-fee="100">تكتاكة (100 دج)</option><option value="بربيسة" data-fee="100">بربيسة (100 دج)</option></select>
 <input id="addr" placeholder="العنوان (الحي، الدار...)">
 <input id="tel" type="tel" dir="ltr" placeholder="0X XX XX XX XX">
 <input id="note" placeholder="ملاحظة (اختيارية)">
@@ -468,7 +468,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 <div class="box adm"><b>إضافات الكريب</b><input id="xname" placeholder="اسم الإضافة"><input id="xprice" type="number" min="0" placeholder="السعر (دج)"><button class="btn" id="xsave">أضف إضافة</button><div id="xlist"></div></div></section>
 
 <section class="sec loc-card" id="loc"><h2>من نحن</h2><p>محل AQUA CRÊPE ZAKI: كريب ووافل ودونات ومشروبات بطعم لا يُنسى.</p><h3>أين تجدنا</h3>
-<p>العطاطبة، تيبازة<br><a href="https://www.google.com/maps/search/?api=1&query=36.5718926,2.6720324" target="_blank" rel="noopener" class="btn">الاتجاهات عبر Google Maps</a><br>الهاتف: <bdi dir="ltr">0556 98 30 08</bdi></p>
+<p>الحطاطبة، تيبازة<br><a href="https://www.google.com/maps/search/?api=1&query=36.5718926,2.6720324" target="_blank" rel="noopener" class="btn">الاتجاهات عبر Google Maps</a><br>الهاتف: <bdi dir="ltr">0556 98 30 08</bdi></p>
 <p><a class="btn" id="chatbtn" target="_blank" rel="noopener" href="https://wa.me/213556983008">راسلنا على واتساب</a> <a class="btn" href="tel:+213556983008">اتصل بنا</a></p>
 <p style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
 <a class="btn" style="display:inline-flex;align-items:center;gap:8px" href="https://www.facebook.com/profile.php?id=61584046584636" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H16V3z"/></svg>فيسبوك</a>
@@ -834,13 +834,13 @@ let last=0,actx;document.addEventListener('click',()=>{actx=actx||new AudioConte
 const beep=()=>{if(!actx)return;const o=actx.createOscillator();o.connect(actx.destination);o.frequency.value=880;o.start();o.stop(actx.currentTime+.4)};
 const orders=async()=>{const {data,error}=await sb.from('orders').select('*').order('id',{ascending:false}).limit(100);if(error){list.textContent='تعذّر تحميل الطلبيات';return}
 if(last&&data[0]&&data[0].id>last){beep();toast('طلبية جديدة')}last=data[0]?data[0].id:last;
-$('ocount').textContent=data.filter(o=>o.status==='new').length+' جديدة';list.textContent='';
+$('ocount').textContent=data.filter(o=>(o.status||'new')==='new').length+' جديدة';list.textContent='';
 if(!data.length)list.textContent='لا توجد طلبيات بعد';
-[...data].reverse().forEach((o,i)=>{const c=el('div','','ord s-'+o.status),h=el('div','','ohead'),t=el('a',o.data.tel||'');t.href='tel:'+(o.data.tel||'');t.dir='ltr';
-h.append(el('b','الزبون '+(i+1)),t,el('span',ST[o.status]||''));
+[...data].reverse().forEach((o,i)=>{const c=el('div','','ord s-'+(o.status||'new')),h=el('div','','ohead'),t=el('a',o.data.tel||'');t.href='tel:'+(o.data.tel||'');t.dir='ltr';
+h.append(el('b','الزبون '+(i+1)),t,el('span',ST[o.status||'new']));
 const body=el('p',o.data.text),row=el('div','','orow');body.style.whiteSpace='pre-line';
-for(const k of ['making','done'])row.append(btn(ST[k],async()=>{await sb.from('orders').update({status:k}).eq('id',o.id);orders()}));
-const del=btn('حذف',async()=>{if(del.textContent==='حذف'){del.textContent='تأكيد الحذف';return}await sb.from('orders').delete().eq('id',o.id);orders()});row.append(del);
+for(const k of ['making','done'])row.append(btn(ST[k],async()=>{const {data:r,error}=await sb.from('orders').update({status:k}).eq('id',o.id).select();if(error||!r.length){toast('تعذّر التغيير، شغّل كود الصلاحيات');return}orders()}));
+const del=btn('حذف',async()=>{if(del.textContent==='حذف'){del.textContent='تأكيد الحذف';return}const {data:r,error}=await sb.from('orders').delete().eq('id',o.id).select();if(error||!r.length){toast('تعذّر الحذف، شغّل كود الصلاحيات');return}orders()});row.append(del);
 c.append(h,el('small',new Date(o.created_at).toLocaleString('ar-DZ')),body,row);list.prepend(c)})};
 orders();setInterval(()=>{if(!list.querySelector('.orow button:focus'))orders()},15000);
 $('oname').value=me.user.user_metadata.name||'';$('otel').value=me.user.user_metadata.tel||'';

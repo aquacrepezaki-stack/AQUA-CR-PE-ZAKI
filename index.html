@@ -418,7 +418,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 <button class="btn" id="ssave" disabled>حفظ المعلومات</button></div>
 <div id="fboss"><h2>صاحب المحل</h2><label>اسم صاحب المحل<input id="oname"></label><label>رقم هاتف صاحب المحل<input id="otel" type="tel" dir="ltr"></label><button class="btn" id="osave">حفظ المعلومات</button>
 <input id="bpw" type="password" placeholder="كلمة سر جديدة"><button class="btn" id="bsave">تغيير كلمة السر</button></div>
-<div id="fwork"><h2>العمال</h2><input id="wpass" type="password" placeholder="كلمة سر العامل (10 أحرف على الأقل)" autocomplete="new-password">
+<div id="fwork"><h2>العمال</h2><input id="wnm" placeholder="اسم العامل" maxlength="30"><input id="wpass" type="password" placeholder="كلمة سر العامل (10 أحرف على الأقل)" autocomplete="new-password">
 <label><input type="checkbox" class="perm" value="prod"> المنتجات</label><label><input type="checkbox" class="perm" value="promo"> العروض</label><label><input type="checkbox" class="perm" value="set"> معلومات المحل والمسابقة</label><label><input type="checkbox" class="perm" value="look"> إعدادات الموقع</label>
 <button class="btn" id="wadd">إضافة عامل</button><div id="wlist"></div></div>
 <div id="flook"><h2>إعدادات الموقع</h2>
@@ -588,7 +588,7 @@ else $('amsg').textContent='كلمة السر خاطئة';
 $('setbtn').onclick=()=>document.body.classList.toggle('showset');
 $('osave').onclick=()=>{if(!staff.boss){say('عيّن كلمة سر صاحب المحل أولًا');return}staff.owner={name:$('oname').value.trim(),tel:$('otel').value.trim()};save()};
 $('bsave').onclick=async()=>{const v=$('bpw').value;if(v.length<4){say('4 أحرف على الأقل');return}staff.boss=await hash(v);$('bpw').value='';save()};
-$('wadd').onclick=async()=>{const name=$('wname').value.trim(),v=$('wpw').value;
+$('wadd').onclick=async()=>{if(!$('wnm').value.trim()){say('اكتب اسم العامل');return}const name=$('wname').value.trim(),v=$('wpw').value;
 if(!staff.boss){say('عيّن كلمة سر صاحب المحل أولًا');return}
 if(!name||v.length<4){say('اكتب الاسم وكلمة سر من 4 أحرف على الأقل');return}
 if(staff.workers.length>=5&&!staff.workers.some(x=>x.name===name)){say('الحد الأقصى 5 عمال');return}
@@ -850,8 +850,8 @@ $('oname').value=me.user.user_metadata.name||'';$('otel').value=me.user.user_met
 $('osave').onclick=async()=>{const {error}=await sb.auth.updateUser({data:{name:$('oname').value.trim(),tel:$('otel').value.trim()}});say(error?'تعذّر الحفظ':'تم الحفظ')};
 $('bsave').onclick=async()=>{if($('bpw').value.length<8){say('8 أحرف على الأقل');return}const {error}=await sb.auth.updateUser({password:$('bpw').value});$('bpw').value='';say(error?'تعذّر التغيير: '+error.message:'تم تغيير كلمة السر')};
 if(!boss)return;
-const workers=async()=>{const {data}=await sb.rpc('list_workers');const L=$('wlist');L.textContent='';for(const [i,w] of (data||[]).entries()){const r=el('div','','line');r.append(el('span','العامل '+(i+1)+' · '+w.perms.length+' صلاحيات'),btn('حذف عامل',async()=>{await sb.rpc('remove_worker',{p_email:w.email});workers()}));L.append(r)}};
-$('wadd').onclick=async()=>{if($('wpass').value.length<10){say('10 أحرف على الأقل');return}const {error}=await sb.rpc('add_worker',{p_password:$('wpass').value,p_perms:[...document.querySelectorAll('.perm:checked')].map(c=>c.value)});say(error?'تعذّرت الإضافة: '+error.message:'تمت إضافة العامل');if(!error)$('wpass').value='';workers()};
+const workers=async()=>{const {data}=await sb.rpc('list_workers');const L=$('wlist');L.textContent='';for(const [i,w] of (data||[]).entries()){const r=el('div','','line');r.append(el('span',(w.name||'العامل '+(i+1))+' · '+w.perms.length+' صلاحيات'),btn('حذف عامل',async()=>{await sb.rpc('remove_worker',{p_email:w.email});workers()}));L.append(r)}};
+$('wadd').onclick=async()=>{if($('wpass').value.length<10){say('10 أحرف على الأقل');return}const {error}=await sb.rpc('add_named_worker',{p_name:$('wnm').value.trim(),p_password:$('wpass').value,p_perms:[...document.querySelectorAll('.perm:checked')].map(c=>c.value)});say(error?'تعذّرت الإضافة: '+error.message:'تمت إضافة العامل');if(!error)$('wpass').value=$('wnm').value='';workers()};
 workers();
 })();
 </script>
